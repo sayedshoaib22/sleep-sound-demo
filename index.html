@@ -55,6 +55,26 @@
 
 <body class="bg-white min-h-screen">
     <div id="root"></div>
+    <!-- Size Converter -->
+<div style="max-width:400px;margin:20px auto;padding:15px;border:1px solid #ddd;border-radius:8px;">
+    <h3 style="font-weight:bold;margin-bottom:10px;">Size Converter</h3>
+  
+    <label>Length (Inches)</label>
+    <input id="lenIn" type="number" placeholder="Enter length"
+           style="width:100%;padding:8px;margin-bottom:10px;">
+  
+    <label>Width (Inches)</label>
+    <input id="widIn" type="number" placeholder="Enter width"
+           style="width:100%;padding:8px;margin-bottom:10px;">
+  
+    <button onclick="convertSize()"
+            style="background:#ff6b35;color:white;padding:8px 15px;border:none;border-radius:5px;cursor:pointer;">
+      Convert
+    </button>
+  
+    <div id="resultBox" style="margin-top:15px;font-weight:bold;"></div>
+  </div>
+  
 
     <script>
         // --- CONSTANTS ---
@@ -551,7 +571,49 @@
                         <div class="flex items-center justify-between h-16">
                             <!-- Logo -->
                             <div class="flex items-center cursor-pointer" onclick="app.goHome()">
-                                <div class="text-2xl font-bold text-[#FF6B35]">Sleep Sound</div>
+                                <div class="flex items-center gap-3">
+                                    <div class="relative w-14 h-14 md:w-20 md:h-20 flex-shrink-0 bg-white rounded-full border-2 border-gray-200 shadow-sm flex items-center justify-center overflow-hidden">
+                                        <svg viewBox="0 0 200 200" class="w-full h-full">
+                                            <!-- Top red graphic (bed/wave shape) -->
+                                            <path d="M 50 35 Q 70 25, 90 35 Q 110 25, 130 35 Q 150 25, 150 35 L 150 48 Q 130 42, 110 48 Q 90 42, 70 48 Q 50 42, 50 35 Z" fill="#FF6B35" stroke="#000" stroke-width="1.2"/>
+                                            
+                                            <!-- Sleep Sound text -->
+                                            <text x="100" y="72" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#FF6B35" text-anchor="middle">Sleep Sound</text>
+                                            
+                                            <!-- MATTRESSES text -->
+                                            <text x="100" y="88" font-family="Arial, sans-serif" font-size="9" font-weight="normal" fill="#000" text-anchor="middle">MATTRESSES</text>
+                                            
+                                            <!-- Stars and trademark -->
+                                            <text x="145" y="68" font-family="Arial, sans-serif" font-size="7" fill="#000">★★★★★</text>
+                                            <text x="178" y="68" font-family="Arial, sans-serif" font-size="5" fill="#000">®</text>
+                                            
+                                            <!-- Red banner 1 - MADE IN INDIA -->
+                                            <rect x="20" y="98" width="160" height="11" fill="#FF6B35"/>
+                                            <text x="100" y="107" font-family="Arial, sans-serif" font-size="7.5" font-weight="bold" fill="white" text-anchor="middle">MADE IN INDIA</text>
+                                            
+                                            <!-- WHOLESALE & MANUFACTURER -->
+                                            <text x="100" y="125" font-family="Arial, sans-serif" font-size="6.5" font-weight="normal" fill="#000" text-anchor="middle">WHOLESALE &amp; MANUFACTURER</text>
+                                            
+                                            <!-- TOLL FREE -->
+                                            <text x="100" y="140" font-family="Arial, sans-serif" font-size="6.5" fill="#000" text-anchor="middle">TOLL FREE NO. : <tspan font-weight="bold">1800 313 6265</tspan></text>
+                                            
+                                            <!-- Red banner 2 - Contact -->
+                                            <rect x="20" y="150" width="160" height="9" fill="#FF6B35"/>
+                                            <text x="25" y="157" font-family="Arial, sans-serif" font-size="6.5" fill="white">Contact : 77188 36265 / 86919 40</text>
+                                            
+                                            <!-- OUR BRANCHES box -->
+                                            <rect x="30" y="165" width="140" height="11" fill="none" stroke="#000" stroke-width="0.8" rx="1.5"/>
+                                            <text x="100" y="173" font-family="Arial, sans-serif" font-size="6.5" font-weight="bold" fill="#000" text-anchor="middle">OUR BRANCHES</text>
+                                            
+                                            <!-- Address -->
+                                            <text x="100" y="190" font-family="Arial, sans-serif" font-size="5.5" fill="#000" text-anchor="middle">SHOWROOM HEAD OFFICE: Shop No. 1,2,3</text>
+                                        </svg>
+                                    </div>
+                                    <div class="hidden md:block">
+                                        <div class="text-xl md:text-2xl font-bold text-[#FF6B35]">Sleep Sound</div>
+                                        <div class="text-xs text-gray-600 -mt-1">Mattresses</div>
+                                    </div>
+                                </div>
                             </div>
 
                             <!-- Search Bar - Desktop -->
@@ -1197,6 +1259,31 @@
         window.updateCustomSize = updateCustomSize;
 
     </script>
+    <script>
+        function convertSize() {
+          let length = parseFloat(document.getElementById("lenIn").value);
+          let width  = parseFloat(document.getElementById("widIn").value);
+        
+          if (!length || !width) {
+            alert("Please enter both values");
+            return;
+          }
+        
+          // Inches to Feet
+          let lengthFeet = (length / 12).toFixed(2);
+          let widthFeet  = (width / 12).toFixed(2);
+        
+          // Inches to CM
+          let lengthCM = (length * 2.54).toFixed(2);
+          let widthCM  = (width * 2.54).toFixed(2);
+        
+          document.getElementById("resultBox").innerHTML = `
+            Feet Size: ${lengthFeet} ft × ${widthFeet} ft <br>
+            CM Size: ${lengthCM} cm × ${widthCM} cm
+          `;
+        }
+        </script>
+        
 </body>
 
 </html>
